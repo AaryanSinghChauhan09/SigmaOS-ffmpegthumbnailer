@@ -73,8 +73,9 @@ cmd_batch() {
 }
 
 cmd_sprite() {
-    local f="${1:-}" out="${2:-${1%.*}-sprite.jpg}"
+    local f="${1:-}" out="${2:-}"
     [[ -f "$f" ]] || { echo "Usage: $PROG sprite FILE [OUT]" >&2; return 1; }
+    [[ -z "$out" ]] && out="${f%.*}-sprite.jpg"
     have_ffmpeg || return 2
     # 10 frames across the duration, tiled 5x2
     "$FFMPEG" -hide_banner -loglevel error -i "$f" \
