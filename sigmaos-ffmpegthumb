@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# sigmaos-ffmpegthumb — ffmpegthumbnailer wrapper for SigmaOS.
+# Generates poster-frame thumbnails for video files with consistent
+# naming and optional seeking.
+# Inspired by ffmpegthumbnailer(1), GNOME Videos thumbnails, and baloo
+# thumbnailers.
+#
+# Commands:
+#   sigmaos-ffmpegthumb FILE [OUT]   Thumbnail at 10% or OUT path
+#   sigmaos-ffmpegthumb batch DIR    Thumbnails for all videos in DIR
+#   sigmaos-ffmpegthumb sprite FILE  10-frame filmstrip sprite (montage)
+#   -h, --help                       Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 ffmpegthumbnailer/ffmpeg missing.
+
+set -u
+PROG="sigmaos-ffmpegthumb"
+FT="${SIGMAOS_FFMPEGTHUMB:-ffmpegthumbnailer}"
+FFMPEG="${SIGMAOS_FFMPEG:-ffmpeg}"
+W="${SIGMAOS_THUMB_W:-320}"
+H="${SIGMAOS_THUMB_H:-180}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  FILE [OUT]      Thumbnail one video (default OUT: <file>.jpg)
+  batch DIR       Thumbnail every video in DIR (non-recursive)
+  sprite FILE     10-frame filmstrip via ffmpeg tile filter
+  -h, --help      Show this help
+
+Size: ${W}x${H} (override SIGMAOS_THUMB_W/H). Seek: 10% into file.
+EOF
+}
+
+have_ft() {
+    command -v "$FT" >/dev/null 2>&1 || {
+        echo "$PROG: ffmpegthumbnailer not installed (sudo pacman -S ffmpegthumbnailer)" >&2; return 2; }
+}
+have_ffmpeg() {
+    command -v "$FFMPEG" >/dev/null 2>&1 || {
+        echo "$PROG: ffmpeg not installed (sudo pacman -S ffmpeg)" >&2; return 2; }
+}
+
+is_video() {
+    case "$(echo "${1##*.}" | tr 'A-Z' 'a-z')" in
+        mp4|mkv|avi|mov|wmv|flv|webm|m4v|mpg|mpeg|3gp|ts|mts) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+thumb_one() {
+    local f="$1" out="${2:-${1%.*}.jpg}"
+    have_ft || return 2
+    "$FT" -i "$f" -o "$out" -s "$W" -q 5 -t 10 2>/dev/null && echo "thumb: $out"
+}
+
+cmd_one() {
+    local f="${1:-}" out="${2:-}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG FILE [OUT]" >&2; return 1; }
+    thumb_one "$f" "$out"
+}
+
+cmd_batch() {
+    local dir="${1:-.}"
+    [[ -d "$dir" ]] || { echo "Usage: $PROG batch DIR" >&2; return 1; }
+    local n=0
+    for f in "$dir"/*; do
+        [[ -f "$f" ]] && is_video "$f" || continue
+        thumb_one "$f" >/dev/null && n=$((n+1))
+    done
+    echo "$PROG: $n thumbnails in $dir"
+}
+
+cmd_sprite() {
+    local f="${1:-}" out="${2:-${1%.*}-sprite.jpg}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG sprite FILE [OUT]" >&2; return 1; }
+    have_ffmpeg || return 2
+    # 10 frames across the duration, tiled 5x2
+    "$FFMPEG" -hide_banner -loglevel error -i "$f" \
+        -vf "fps=10/duration,scale=${W}:${H},tile=5x2" -frames:v 1 -q:v 4 "$out" \
+        && echo "sprite: $out"
+}
+
+case "${1:-}" in
+    "") echo "Usage: $PROG FILE | batch DIR | sprite FILE" >&2; usage >&2; exit 1 ;;
+    batch)  shift; cmd_batch "$@" ;;
+    sprite) shift; cmd_sprite "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *)      cmd_one "$@" ;;
+esac
