@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ffmpegthumbnailer-maintenance
-description: Maintain SigmaOS-ffmpegthumbnailer (sigmaos): Video thumbnail generator — single/batch/sprite.
+description: "Maintain SigmaOS-ffmpegthumbnailer (sigmaos): Video thumbnail generator — single/batch/sprite."
 ---
 
 # SigmaOS-ffmpegthumbnailer Maintenance & Parity Skill
