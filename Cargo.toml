@@ -3,7 +3,7 @@ name = "sigmaos-ffmpegthumbnailer"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Video thumbnail generator â single/batch/sprite."
+description = "Video thumbnail generator — single/batch/sprite."
 [[bin]]
 name = "sigmaos-ffmpegthumbnailer"
 path = "src/main.rs"
