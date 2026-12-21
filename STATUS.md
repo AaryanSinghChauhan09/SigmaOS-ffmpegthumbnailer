@@ -59,3 +59,14 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Build a non-destructive command/node evaluation graph with deterministic multi-level undo/redo (Blender/Krita pattern).
 2. Isolate DSP, color-management, and geometry/DRC kernels from GUI toolkits with golden-output regression tests.
 3. Connect shared asset pipelines with `SigmaOS-craft-core`.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Test evidence:** bash -n clean
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
