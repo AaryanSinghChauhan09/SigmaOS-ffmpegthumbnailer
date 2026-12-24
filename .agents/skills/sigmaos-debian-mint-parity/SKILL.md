@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-ffmpegthumbnailer (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-ffmpegthumbnailer (sigmaos, Shell).
 ---
 
 # SigmaOS-ffmpegthumbnailer — Debian & Linux Mint Parity Skill
