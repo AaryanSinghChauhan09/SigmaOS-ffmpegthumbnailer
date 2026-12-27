@@ -2,8 +2,8 @@
 
 - **Description:** Video thumbnail generator — single/batch/sprite.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-ffmpegthumb`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-ffmpegthumb`
 - **Tests:** `tests/` present
 - **Provides:** `media`
 
@@ -27,10 +27,6 @@ bash -n clean
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-ffmpegthumb --help
 ```
 
@@ -42,7 +38,8 @@ bash -n clean
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-ffmpegthumb
+./sigmaos-ffmpegthumb
 ```
 
 ## Agent notes
