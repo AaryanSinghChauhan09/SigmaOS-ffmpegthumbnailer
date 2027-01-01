@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Video thumbnail generator — single/batch/sprite.
- Video thumbnail generator — single/batch/sprite.
+ SigmaOS component: Video thumbnail generator — single/batch/sprite.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
