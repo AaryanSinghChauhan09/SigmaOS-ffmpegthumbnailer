@@ -1,6 +1,7 @@
 ## SigmaOS-ffmpegthumbnailer
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-ffmpegthumbnailer — Development Plan
 - [ffmpegthumbnailer_Wiki](ffmpegthumbnailer_Wiki.md) — SigmaOS-ffmpegthumbnailer Component Wiki
 
 ## Fleet
